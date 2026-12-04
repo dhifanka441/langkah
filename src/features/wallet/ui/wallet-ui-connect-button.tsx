@@ -1,6 +1,7 @@
 import { Button, type ButtonRootProps } from 'heroui-native/button'
 import { useToast } from 'heroui-native/toast'
 import type { PropsWithChildren } from 'react'
+import { Alert } from 'react-native'
 
 import { formatError } from '@/features/wallet/util/format-error'
 
@@ -67,6 +68,16 @@ export function WalletUiConnectButton({
         placement: 'bottom',
         variant: isCanceled ? 'warning' : 'danger',
       })
+
+      if (!isCanceled) {
+        // A bottom toast alone is easy to miss, which makes a failed connect
+        // look like a dead button. Surface real failures as an alert with the
+        // two wallet-side conditions that most often cause them.
+        Alert.alert(
+          'Could not connect wallet',
+          `${formatError(error)}\n\nLangkah runs on Solana devnet. In your wallet, switch to devnet first (Phantom: Settings → Testnet Mode → Solana Devnet). If your wallet was already open, fully close it and tap Connect again.`,
+        )
+      }
     }
   }
 

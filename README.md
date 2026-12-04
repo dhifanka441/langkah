@@ -6,9 +6,9 @@ Langkah is a friendly step-race app for Solana Mobile (Seeker), built for the Lo
 
 **[Download Langkah v1.0 — demo APK (langkah.apk)](https://github.com/dhifanka441/langkah/releases/download/v1.0/langkah.apk)**
 
-The v1.0 release is the installable devnet demo APK (debug build, package `com.anonymous.langkah`, 111,816,832 bytes). Install it on an Android device, connect a Solana mobile wallet via Mobile Wallet Adapter, and run create → join → post steps → settle on devnet.
+The v1.0 release is the installable devnet demo APK (release build, package `com.anonymous.langkah`, 54,275,217 bytes). Install it on an Android device, connect a Solana mobile wallet via Mobile Wallet Adapter, and run create → join → post steps → settle on devnet.
 
-> The APK binary is attached to the [v1.0 release](https://github.com/dhifanka441/langkah/releases/tag/v1.0) as `langkah.apk` and verified (111,816,832 bytes) — the direct download link above installs it. You can also build the APK from source with the steps under [Build the debug APK](#build-the-debug-apk).
+> The APK binary is attached to the [v1.0 release](https://github.com/dhifanka441/langkah/releases/tag/v1.0) as `langkah.apk` and verified (54,275,217 bytes) — the direct download link above installs it. You can also build the APK from source with the steps under [Build the APK](#build-the-apk).
 
 ## How a race works
 
@@ -43,6 +43,8 @@ _UI preview — rendered from the approved Langkah design mockup, not device cap
 - Android Studio / Android SDK and a JDK for native Android builds (this is a development-client app with native modules, not an Expo Go app)
 - A Solana mobile wallet on the device/emulator (for example the Seeker wallet) to connect and sign
 - Steps require a device with a step sensor; on Android the app requests the `ACTIVITY_RECOGNITION` permission
+
+**Connecting a wallet:** Langkah runs on Solana **devnet**, so set the wallet to devnet before connecting (in Phantom: Settings → Testnet Mode → **Solana Devnet**). If a connect attempt stalls with Phantom, fully close the Phantom app first and then tap Connect again — Phantom only starts its Mobile Wallet Adapter endpoint on a cold start, so a long-running Phantom process may not answer a new session request.
 
 ### Install
 
@@ -79,19 +81,21 @@ or build and run the Android development client directly:
 npx expo run:android
 ```
 
-### Build the debug APK
+### Build the APK
+
+Build the **release** variant — it is the self-contained, installable build (the JavaScript bundle is embedded and the app boots straight into Langkah). A debug build of this template instead boots into the Expo development launcher and needs a running Metro server, so it is only useful during development.
 
 Generic steps:
 
 ```bash
 npm install
 npx expo prebuild
-cd android && ./gradlew assembleDebug
+cd android && ./gradlew assembleRelease
 ```
 
-The resulting APK is written to `android/app/build/outputs/apk/debug/app-debug.apk`.
+The resulting APK is written to `android/app/build/outputs/apk/release/app-release.apk` (the release build type is signed with the project's debug keystore in this template, so it installs directly).
 
-A debug APK of this app has been built locally this way; the exact working recipe used in the development environment for this project (toolchain setup and the Gradle invocation that succeeded) is documented in the project feasibility report, which lives outside this repository.
+The v1.0 APK attached to this repository's release was built locally this way; the exact working recipe used in the development environment for this project (toolchain setup and the Gradle invocation that succeeded) is documented in the project feasibility report, which lives outside this repository.
 
 ## How CoinGecko API is used
 
