@@ -41,3 +41,9 @@ app-example
 # generated native folders
 /ios
 /android
+
+# Agent tooling docs bundled with the template — not part of the app
+.agents/
+agent/
+.claude/
+skills-lock.json
