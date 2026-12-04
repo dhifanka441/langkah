@@ -2,6 +2,14 @@
 
 Langkah is a friendly step-race app for Solana Mobile (Seeker), built for the Long Tail hackathon (Seeker Mobile Apps track). A group of friends agrees on a race period and a small SOL stake per person. During the race, each member's phone pedometer counts their steps, and each member posts their daily step total to Solana as a Memo transaction. A live leaderboard rebuilds the standings from those on-chain memos and shows the pot's value in Indonesian Rupiah (IDR) using CoinGecko prices. When the race ends, each non-winner signs a wallet-to-wallet SOL transfer of the stake directly to the winner. There is no custodian, no custom Solana program, and no backend server.
 
+## Download the APK
+
+**[Download Langkah v1.0 — demo APK (release page)](https://github.com/dhifanka441/langkah/releases/tag/v1.0)**
+
+The v1.0 release is the installable devnet demo APK (debug build, package `com.anonymous.langkah`, 111,816,832 bytes). Install it on an Android device, connect a Solana mobile wallet via Mobile Wallet Adapter, and run create → join → post steps → settle on devnet.
+
+> Note: the APK binary could not be attached as a release asset from the automated publish pipeline — GitHub serves asset uploads from `uploads.github.com`, which is outside this project's registered GitHub API hosts, so the upload was rejected with `401 Bad credentials`. The release page above is the canonical download location once the asset is attached; until then, build the APK from source with the steps under [Build the debug APK](#build-the-debug-apk).
+
 ## How a race works
 
 1. **Create** — One person creates the race on the Create screen: group name, their display name, stake per member (in SOL), and the race length in days (start and end dates are derived from that). Creating posts a `create` memo (see [Architecture](#architecture)). The creator's wallet address becomes the group's **board address**.
