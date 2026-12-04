@@ -4,11 +4,11 @@ Langkah is a friendly step-race app for Solana Mobile (Seeker), built for the Lo
 
 ## Download the APK
 
-**[Download Langkah v1.0 — demo APK (release page)](https://github.com/dhifanka441/langkah/releases/tag/v1.0)**
+**[Download Langkah v1.0 — demo APK (langkah.apk)](https://github.com/dhifanka441/langkah/releases/download/v1.0/langkah.apk)**
 
 The v1.0 release is the installable devnet demo APK (debug build, package `com.anonymous.langkah`, 111,816,832 bytes). Install it on an Android device, connect a Solana mobile wallet via Mobile Wallet Adapter, and run create → join → post steps → settle on devnet.
 
-> Note: the APK binary could not be attached as a release asset from the automated publish pipeline — GitHub serves asset uploads from `uploads.github.com`, which is outside this project's registered GitHub API hosts, so the upload was rejected with `401 Bad credentials`. The release page above is the canonical download location once the asset is attached; until then, build the APK from source with the steps under [Build the debug APK](#build-the-debug-apk).
+> The APK binary is attached to the [v1.0 release](https://github.com/dhifanka441/langkah/releases/tag/v1.0) as `langkah.apk` and verified (111,816,832 bytes) — the direct download link above installs it. You can also build the APK from source with the steps under [Build the debug APK](#build-the-debug-apk).
 
 ## How a race works
 
